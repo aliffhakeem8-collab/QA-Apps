@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sekawan | The Future of Food Technology</title>
+<title>Sekawan — The future of food technology</title>
 <link rel="icon" type="image/svg+xml" href="images/sekawan-mark.svg">
 <link rel="icon" type="image/png" href="images/sekawan-mark.png">
 <link rel="apple-touch-icon" href="images/sekawan-mark.png">
@@ -145,12 +145,28 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
 .split-light h2{font-size:clamp(36px,4.6vw,68px);line-height:1.02;margin-top:16px}
 .pod{--plum:#7E3A8E}
 .pod h2 em{color:var(--plum)}
-.pod-soon{color:var(--plum);font-weight:600}
+.pod-live{display:inline-flex;align-items:center;gap:6px;color:var(--plum);font-weight:700;font-style:normal}
+.pod-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#D7263D;animation:live 1.6s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(215,38,61,.5)}100%{box-shadow:0 0 0 8px rgba(215,38,61,0)}}
+.topics{margin-top:64px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.topics-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.topics:hover .topics-track{animation-play-state:paused}
+.topics span{display:inline-flex;align-items:center;gap:22px;padding:20px 22px 20px 0;font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.topics span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--plum);opacity:.6}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.tt-wrap{margin-top:64px;padding-top:28px;border-top:1px solid var(--ink)}
+.tt-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.tt-title{font-size:15px;font-style:italic;font-weight:500;color:var(--soft)}
+.tt-title b{font-style:normal;font-weight:700;color:var(--ink)}
+.tt-frame{position:relative;min-height:540px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px);display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.tt-frame .tiktok-embed{width:100%}
+.tt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-style:italic;color:var(--soft);pointer-events:none;transition:opacity .4s}
+.tt-frame.ready .tt-loading{opacity:0}
+
 .pod-copy{display:flex;flex-direction:column;gap:24px}
 .pod-copy p{font-size:18px;color:var(--muted);max-width:540px}
-.pod-actions{display:flex;flex-wrap:wrap;gap:12px}
-.wave{display:flex;align-items:center;justify-content:space-between;height:64px;margin-top:64px;padding-block:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.wave i{display:block;flex:0 0 3px;border-radius:3px;background:var(--plum);opacity:.5;transform-origin:center;animation:eq 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -1s)}
+.pod-actions{display:flex;flex-wrap:wrap;gap:10px}
+.pod-actions .btn{padding:0 20px;font-size:14px}
 @keyframes eq{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
 .pod-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:14px;font-style:italic;font-weight:500;color:var(--soft)}
 .pod-brand{display:inline-flex;align-items:center;gap:10px;font-style:normal;font-weight:700;color:var(--ink)}
@@ -259,7 +275,8 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
   :root{--cell:48px}
   .flow{grid-template-columns:1fr}
   .flow li{padding-left:0;border-left:0}
-  .wave{margin-top:40px}
+  .tt-wrap{margin-top:40px}
+  .tt-frame{min-height:480px}
   .hero-actions .btn{width:100%}
   .claim span:nth-child(n){padding-left:0}
   .foot-top{grid-template-columns:1fr}
@@ -361,12 +378,12 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
         <div class="entry-main">
           <div class="entry-top">
             <span class="logo-tile"><img src="images/foodcasterlogo.png" alt="" onerror="this.parentNode.classList.add('missing')"><span class="fallback">F</span></span>
-            <span class="status">Coming soon</span>
+            <span class="status">Now live</span>
           </div>
           <h3>Foodcaster</h3>
-          <p class="entry-sub"><em>A podcast &amp; technical sharing</em></p>
-          <p>Conversations with food technologists, QA managers and founders about what really happens on the production floor, and what the rest of the industry can learn from it.</p>
-          <a href="#foodcaster" class="more">Learn more<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="entry-sub"><em>Short videos on food safety &amp; technology</em></p>
+          <p>Bite-sized videos in Bahasa Malaysia explaining food safety and food technology for everyday people, from reading labels to viral food scares. On TikTok, YouTube Shorts and Instagram Reels.</p>
+          <a href="#foodcaster" class="more">Watch the series<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article id="consultancy" class="entry" style="--theme:#2E6B47" data-reveal="up">
@@ -425,20 +442,32 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
   <section id="foodcaster" class="wrap section pod">
     <div class="split-light" data-reveal="up">
       <div>
-        <p class="label">( Foodcaster &middot; <span class="pod-soon">coming soon</span> )</p>
-        <h2>Conversations from <em>the production floor.</em></h2>
+        <p class="label">( Foodcaster &middot; <span class="pod-live">now live</span> )</p>
+        <h2>Food safety, <em>explained simply.</em></h2>
       </div>
       <div class="pod-copy">
-        <p>Foodcaster is our podcast. We sit down with food technologists, QA managers and founders to talk about the work behind safe food, so what one plant learns, the whole industry can use.</p>
+        <p>Foodcaster is our short-video series in Bahasa Malaysia. Each episode takes one food safety or food technology topic, explains it in plain words with the Food Act 1983 and Food Regulations 1985 behind it, and tells you what to check next time you shop or cook.</p>
         <div class="pod-actions">
-          <a href="#newsletter" class="btn btn-primary">Get notified at launch</a>
-          <a href="mailto:foodcaster.c@gmail.com?subject=Foodcaster%20guest" class="btn btn-outline">Be a guest</a>
+          <a href="https://www.tiktok.com/@foodcaster.my" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch on TikTok</a>
+          <a href="[YOUTUBE URL]" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube Shorts</a>
+          <a href="[INSTAGRAM URL]" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram Reels</a>
         </div>
       </div>
     </div>
-    <div class="wave" aria-hidden="true"></div>
+    <div class="tt-wrap" data-reveal="up">
+      <div class="tt-head">
+        <span class="tt-title">Latest from <b>@foodcaster.my</b></span>
+        <a href="https://www.tiktok.com/@foodcaster.my" target="_blank" rel="noopener noreferrer" class="more">Open TikTok<svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="tt-frame" id="tt-frame">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@foodcaster.my" data-unique-id="foodcaster.my" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0 auto">
+          <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@foodcaster.my?refer=creator_embed">@foodcaster.my</a></section>
+        </blockquote>
+        <p class="tt-loading">Loading the latest Foodcaster videos&hellip;</p>
+      </div>
+    </div>
     <div class="pod-foot" data-reveal="up">
-      <span>Launching on Spotify, YouTube and Apple Podcasts</span>
+      <span>New episodes on TikTok, YouTube Shorts and Instagram Reels &middot; Have a topic or a viral post for us? <a href="mailto:foodcaster.c@gmail.com?subject=Foodcaster%20topic" style="text-decoration:underline">Send it in</a></span>
       <span class="pod-brand"><span class="logo-tile sm"><img src="images/foodcasterlogo.png" alt="" onerror="this.parentNode.classList.add('missing')"><span class="fallback">F</span></span>Foodcaster, by Sekawan</span>
     </div>
   </section>
@@ -480,7 +509,7 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
     <p class="label" data-reveal="up">( Your turn )</p>
     <h2 class="claim" data-reveal="up"><span>Safer food starts</span><span><em>with people</em> who know</span><span>the floor.</span></h2>
     <div class="contact-row" data-reveal="up">
-      <p>Interested in Conforma, want to be on Foodcaster, or need a food technologist on your side? Tell us what you&rsquo;re working on.</p>
+      <p>Interested in Conforma, have a topic for Foodcaster, or need a food technologist on your side? Tell us what you&rsquo;re working on.</p>
       <div class="contact-links">
         <a class="cta-mail" href="mailto:foodcaster.c@gmail.com">foodcaster.c@gmail.com</a>
         <a class="btn btn-primary" href="mailto:foodcaster.c@gmail.com">Send a message</a>
@@ -500,9 +529,9 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
           Sekawan
         </div>
         <p>Building the future of food technology with smarter QA tools, shared industry knowledge and hands-on expertise.</p>
-        <form class="news" id="newsletter" onsubmit="event.preventDefault();document.getElementById('news-note').textContent='Thanks! We\'ll let you know when the podcast launches.';this.reset();">
+        <form class="news" id="newsletter" onsubmit="event.preventDefault();document.getElementById('news-note').textContent='Thanks! We\'ll keep you posted on new episodes and updates.';this.reset();">
           <label for="news-email" class="sr">Email address</label>
-          <input id="news-email" type="email" required placeholder="Your email for podcast &amp; updates">
+          <input id="news-email" type="email" required placeholder="Your email for Foodcaster updates">
           <button type="submit">Notify me</button>
         </form>
         <div class="news-note" id="news-note" aria-live="polite"></div>
@@ -512,7 +541,7 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
         <h4>What we offer</h4>
         <ul>
           <li><a href="#conforma">AI-backed QA system</a></li>
-          <li><a href="#foodcaster">Foodcaster</a><span class="soon">Soon</span></li>
+          <li><a href="#foodcaster">Foodcaster</a><span class="soon">Live</span></li>
           <li><a href="#consultancy">Consultancy</a></li>
         </ul>
       </div>
@@ -536,7 +565,7 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
           <a href="[LINKEDIN URL]" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
           <a href="[INSTAGRAM URL]" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
           <a href="[YOUTUBE URL]" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
-          <a href="[SPOTIFY URL]" aria-label="Spotify"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7-.6 10 1M7.5 12.8c3-.8 5.8-.4 8.3.9M8 16c2.3-.6 4.4-.3 6.3.7"/></svg></a>
+          <a href="https://www.tiktok.com/@foodcaster.my" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a>
         </div>
       </div>
     </div>
@@ -599,12 +628,20 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
     });
   }
 
-  /* Podcast waveform */
-  var wave = document.querySelector('.wave');
-  if (wave) {
-    var base = [30,60,40,85,55,100,70,35,65,90,45,75,30,55,80,40,60,95,50,35,70,45,25,55,80,60,40,90,50,30,65,85,45,70,35,55,75,40,60,30,80,50];
-    var hs = base.concat(base.slice().reverse(), base.slice(0,36));
-    wave.innerHTML = hs.map(function(h,i){ return '<i style="height:'+h+'%;--d:'+((i*0.37)%1.1).toFixed(2)+'"></i>'; }).join('');
+  /* Foodcaster: load TikTok's profile embed only when the section is near the screen */
+  var tt = document.getElementById('tt-frame');
+  function loadTikTok(){
+    if (!tt || tt.dataset.loaded) return; tt.dataset.loaded = '1';
+    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.tiktok.com/embed.js';
+    document.body.appendChild(sc);
+    var mo = new MutationObserver(function(){ if (tt.querySelector('iframe')) { tt.classList.add('ready'); mo.disconnect(); } });
+    mo.observe(tt, {childList:true, subtree:true});
+    setTimeout(function(){ if (!tt.querySelector('iframe')) tt.querySelector('.tt-loading').innerHTML = 'Couldn&rsquo;t load TikTok here. <a href="https://www.tiktok.com/@foodcaster.my" target="_blank" rel="noopener" style="text-decoration:underline;pointer-events:auto">Watch on TikTok</a>'; }, 12000);
+  }
+  if (tt) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { loadTikTok(); o.disconnect(); } }, {rootMargin:'600px 0px'}).observe(tt);
+    } else loadTikTok();
   }
 
   var targets = document.querySelectorAll('[data-reveal], .big-mark');
