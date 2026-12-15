@@ -237,6 +237,9 @@ h2 em,h1 em{color:var(--accent);font-weight:700}
 .cform-foot p{font-size:13px;color:var(--soft);max-width:360px}
 .cform-status{grid-column:1 / -1;font-size:15px;font-weight:600;min-height:22px}
 .cform-status.ok{color:var(--accent)}
+.send-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.send-opts .opt{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.send-opts .opt:hover{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .cform-status.err{color:#A3302A}
 .btn[disabled]{opacity:.6;pointer-events:none}
 button.btn{border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
@@ -648,7 +651,7 @@ button.btn{border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:po
 <script>
 /* FORMS: paste your Cloudflare Worker address here once it's set up (see worker/README.md).
    While it's empty, the contact form opens the visitor's email app instead, and the signup asks them to email you. */
-window.SEKAWAN_API = '';
+window.SEKAWAN_API = 'https://sekawan-forms.aliffhakeem8.workers.dev';
 </script>
 <script>
 (function(){
@@ -728,7 +731,25 @@ window.SEKAWAN_API = '';
     if (d.website) return;
     if (!API) {
       var body = d.message + '\n\n' + d.name + (d.company ? ' (' + d.company + ')' : '') + '\n' + d.email;
-      location.href = 'mailto:foodcaster.c@gmail.com?subject=' + encodeURIComponent('Website enquiry: ' + d.interest) + '&body=' + encodeURIComponent(body);
+      var TO = 'foodcaster.c@gmail.com', sub = 'Website enquiry: ' + d.interest;
+      var q = function(k){ return encodeURIComponent(k); };
+      var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + q(sub) + '&body=' + q(body);
+      var outlook = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + TO + '&subject=' + q(sub) + '&body=' + q(body);
+      var mailto = 'mailto:' + TO + '?subject=' + q(sub) + '&body=' + q(body);
+      st.innerHTML = 'Almost done. Choose how to send your message:'
+        + '<span class="send-opts">'
+        + '<a class="opt" href="' + gmail + '" target="_blank" rel="noopener">Gmail</a>'
+        + '<a class="opt" href="' + outlook + '" target="_blank" rel="noopener">Outlook</a>'
+        + '<a class="opt" href="' + mailto + '">Email app</a>'
+        + '<button type="button" class="opt" id="cf-copy">Copy message</button>'
+        + '</span>';
+      st.classList.add('ok');
+      document.getElementById('cf-copy').onclick = function(){
+        var txt = 'To: ' + TO + '\nSubject: ' + sub + '\n\n' + body, b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){
+          b.textContent = 'Copied! Paste it in an email to ' + TO;
+        }).catch(function(){ b.textContent = 'Email us at ' + TO; });
+      };
       return;
     }
     btn.disabled = true; st.textContent = 'Sending\u2026';
