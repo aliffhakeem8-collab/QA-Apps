@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aliffhakeem8-collab.github.io/QA-Apps/sitemap.xml
+Sitemap: https://sekawan.asia/sitemap.xml
