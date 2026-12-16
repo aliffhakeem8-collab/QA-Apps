@@ -269,6 +269,10 @@ button.btn{border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:po
 .foot-bottom{padding-block:24px 32px;border-top:1px solid var(--dark-line);display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-size:13px;color:#8FA396}
 .foot-bottom nav{display:flex;gap:24px}
 .foot-bottom a:hover{color:#FFFFFF}
+.visits{display:inline-flex;align-items:center;gap:8px}
+.visits[hidden]{display:none}
+.visits i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:blink 2s ease-in-out infinite}
+.visits b{color:#EEF2EC;font-weight:700;font-variant-numeric:tabular-nums}
 
 
 
@@ -640,6 +644,7 @@ button.btn{border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:po
 
     <div class="foot-bottom">
       <span>&copy; <span id="yr">2026</span> Sekawan</span>
+      <span class="visits" id="visits" hidden><i aria-hidden="true"></i><span><b id="visits-n">0</b> visitors so far</span></span>
       <nav aria-label="Legal">
         <a href="Privacy/">Privacy policy</a>
         <a href="Terms/">Terms</a>
@@ -770,6 +775,31 @@ window.SEKAWAN_API = 'https://sekawan-forms.aliffhakeem8.workers.dev';
     post('/subscribe', {email: em.value}).then(function(){ nf.reset(); note.textContent = 'You\u2019re on the list. Check your inbox for a welcome email.'; })
       .catch(function(){ note.textContent = 'Sorry, that didn\u2019t work. Please try again in a moment.'; });
   });
+
+  /* Visitor counter: counts each browser once a day, then shows the running total */
+  (function(){
+    var box = document.getElementById('visits'), out = document.getElementById('visits-n');
+    if (!API || !box) return;
+    var today = new Date().toISOString().slice(0,10), seen = null;
+    try { seen = localStorage.getItem('skw-visit'); } catch (e) {}
+    var isNew = seen !== today;
+    fetch(API + (isNew ? '/hit' : '/count'), {method: isNew ? 'POST' : 'GET'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok || typeof j.visits !== 'number') return;
+        if (isNew) { try { localStorage.setItem('skw-visit', today); } catch (e) {} }
+        var end = j.visits, start = Math.max(0, end - 25), t0 = null;
+        box.hidden = false;
+        if (reduce) { out.textContent = end.toLocaleString('en-MY'); return; }
+        (function tick(t){
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 900);
+          out.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))).toLocaleString('en-MY');
+          if (k < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      })
+      .catch(function(){});
+  })();
 
   var targets = document.querySelectorAll('[data-reveal], .big-mark');
   var flow = document.querySelector('.flow');
